@@ -1,0 +1,17 @@
+* text=auto
+*.sh text eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+*.bin binary
+*.woff2 binary
+*.jar binary
+*.icns binary
+*.jpg binary
+*.png binary
+*.pdf binary
+
+*.woff binary
+*.webp binary
+*.mp4 binary
+*.stl binary
+*.dxf binary

@@ -1,0 +1,18 @@
+body[data-drop]::after {
+  content: attr(data-drop);
+  position: fixed;
+  inset: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  border: 2px dashed var(--blue, #2860ff);
+  border-radius: 20px;
+  box-shadow: 0 0 0 20px #eef5ff8c;
+  background: #edf4ffdd;
+  z-index: 900;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #173978;
+  font-weight: 600;
+  font-size: clamp(16px, 2vw, 22px);
+  padding: 44px;
+}

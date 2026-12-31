@@ -1,0 +1,236 @@
+.sculpt-dialog .check-launch {
+  background: #eaf1ff;
+  color: #144ebf;
+  padding: 6px 12px;
+  min-height: 38px;
+  gap: 5px;
+  white-space: nowrap;
+  font-weight: 620;
+}
+.sculpt-check {
+  position: absolute;
+  inset: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 6;
+  color: #152644;
+}
+.check-head {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.check-head button {
+  color: #144ebf;
+  font-weight: 620;
+  gap: 6px;
+  font-size: 13px;
+}
+.check-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+.check-head span {
+  margin-left: auto;
+  color: var(--sub);
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.check-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  padding: 30px;
+  color: var(--sub);
+}
+.check-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 30%);
+  overflow: auto;
+  padding: 21px;
+  gap: 24px;
+  min-height: 0;
+  flex: 1;
+}
+.check-view {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+.check-view .review-view {
+  flex: 1;
+  min-height: 190px;
+}
+.check-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #eaf0f7;
+  padding: 4px;
+  border-radius: 12px;
+}
+.check-switch button {
+  font-size: 13px;
+  color: var(--sub);
+  background: none;
+  min-height: 36px;
+  font-weight: 580;
+}
+.check-switch button[aria-pressed='true'] {
+  color: #144ebf;
+  background: white;
+  box-shadow: 0 1px 4px #0c2d611c;
+}
+.sculpt-check p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--sub);
+}
+.check-view p {
+  text-align: center;
+}
+.check-details {
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.check-details h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 3px 0 7px;
+}
+.check-details h4 {
+  margin: 19px 0 6px;
+  font-size: 13px;
+}
+.fit-note {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #e5f6f0;
+  color: #165947;
+  margin: 14px 0;
+}
+.fit-note[data-flag='true'] {
+  background: #fff0df;
+  color: #8e420c;
+}
+.sculpt-dialog .fit-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  min-height: 42px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  padding: 7px 10px;
+  margin: 4px 0;
+}
+.sculpt-dialog .fit-part[aria-pressed='true'] {
+  background: #eef5ff;
+  border-color: #4778f8;
+  color: #1148bb;
+}
+.sculpt-dialog .fit-part small {
+  font-size: 11px;
+  color: #305582;
+  text-align: right;
+}
+.sculpt-dialog .fit-part[data-kind='overlap'] small {
+  color: #ae3b0c;
+  font-weight: 610;
+}
+.sculpt-dialog .fit-part:disabled {
+  opacity: 1;
+}
+.sculpt-dialog .fit-part:disabled small {
+  color: #8e420c;
+}
+.sculpt-check .check-limit {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding: 13px 0 6px;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .check-head {
+    padding: 7px 10px;
+    gap: 10px;
+  }
+  .check-head h2 {
+    font-size: 16px;
+  }
+  .check-head span {
+    display: none;
+  }
+  .check-content {
+    display: block;
+    padding: 12px;
+  }
+  .check-view {
+    position: static;
+    height: auto;
+    gap: 7px;
+  }
+  .check-view .review-view {
+    flex: none;
+    height: clamp(185px, 36dvh, 350px);
+  }
+  .check-details {
+    padding-top: 14px;
+  }
+  .check-details h3 {
+    font-size: 18px;
+  }
+  .sculpt-dialog .sculpt-footer:has(.check-launch) {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .sculpt-dialog .sculpt-footer:has(.check-launch) button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 430px) and (min-width: 590px) {
+  .check-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 247px;
+    padding: 9px 12px;
+    gap: 13px;
+  }
+  .check-details {
+    padding-top: 2px;
+  }
+  .check-view {
+    height: auto;
+    position: sticky;
+  }
+  .check-view .review-view {
+    height: calc(100dvh - 145px);
+    min-height: 136px;
+  }
+  .check-view p {
+    display: none;
+  }
+}

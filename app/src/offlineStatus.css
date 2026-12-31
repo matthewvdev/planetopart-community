@@ -1,0 +1,64 @@
+.offline-state {
+  font-size: 12px;
+  font-weight: 540;
+  line-height: 1.45;
+  color: #536780;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.offline-state > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.offline-state:is([data-state='ready'], [data-state='local']) {
+  color: #137457;
+}
+.offline-state[data-state='missing'] {
+  color: #875120;
+}
+.offline-state button {
+  border-radius: 7px;
+  padding: 5px 10px;
+  background: #e9f2ff;
+  color: #1353bc;
+  font-size: 12.5px;
+}
+.dialog.agent .offline-state,
+.dialog.project .offline-state {
+  padding-top: 14px;
+  margin-top: 15px;
+  border-top: 1px solid #dee5ef;
+}
+.offline-state.detailed > p {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 440;
+  color: #465976;
+}
+.studio-page > .offline-state {
+  float: right;
+  padding-top: 14px;
+}
+@media (max-width: 760px) {
+  .studio-page > .offline-state {
+    float: none;
+    margin-bottom: 12px;
+    padding: 0;
+  }
+  .studio-page:has(> .offline-state) {
+    padding-top: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offline-state[data-state='checking'] svg {
+    animation: offline-spin 1.5s linear infinite;
+  }
+}
+@keyframes offline-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

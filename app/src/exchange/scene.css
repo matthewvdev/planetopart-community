@@ -1,0 +1,284 @@
+.dialog.sceneImport {
+  width: min(922px, calc(100vw - 28px));
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  --line: #dbe3ef;
+  --sub: #52657e;
+  color: #101e38;
+  background: #fff;
+}
+.dialog.sceneImport > .section-h {
+  margin: 0;
+  padding: 11px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.scene-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.scene-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 21px 22px 17px;
+  min-height: 0;
+}
+.scene-content h2 {
+  margin: 0 0 6px;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.dialog.sceneImport p {
+  color: var(--sub);
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+}
+.scene-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 18px;
+  align-items: start;
+}
+.scene-stage {
+  position: sticky;
+  top: 0;
+}
+.scene-stage .review-view {
+  height: clamp(245px, 39dvh, 365px);
+}
+.scene-stage .review-view small {
+  display: none;
+}
+.scene-placeholder {
+  display: grid;
+  min-height: 224px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  place-items: center;
+  background: #f7f9fc;
+  color: var(--sub);
+  font-size: 14px;
+}
+.scene-dims {
+  margin: 10px 0 3px;
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.scene-dims b {
+  font-size: 15px;
+}
+.scene-dims span {
+  color: #1952be;
+  font-size: 13px;
+  font-weight: 570;
+}
+.scene-options button {
+  color: #1655cc;
+  background: white;
+  font-weight: 550;
+  font-size: 13px;
+  min-height: 34px;
+  padding: 3px 7px;
+}
+.scene-options button:hover {
+  background: #e9f1fd;
+}
+.scene-options button:disabled {
+  opacity: 0.55;
+}
+.scene-all {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: -6px 0 4px;
+}
+.scene-all strong {
+  margin-right: auto;
+  font-size: 15px;
+}
+.scene-list {
+  position: relative;
+  max-height: 228px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.scene-list > div {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 6px 4px 12px;
+}
+.scene-list > div + div {
+  border-top: 1px solid var(--line);
+}
+.scene-list > div[data-active='true'] {
+  background: #eef4ff;
+  box-shadow: inset 3px 0 #2860d8;
+}
+.scene-list label,
+.scene-check {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-weight: 550;
+  gap: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 0;
+}
+.scene-list label {
+  padding: 4px 0;
+  min-height: 40px;
+}
+.scene-list label i {
+  height: 12px;
+  width: 12px;
+  border-radius: 4px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px #101b4b19;
+}
+.scene-list label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scene-list label small {
+  display: block;
+  font-size: 12px;
+  font-weight: 420;
+  color: var(--sub);
+  line-height: 1.45;
+}
+.scene-options input[type='checkbox'] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #1c58da;
+}
+.scene-label,
+.scene-label > div,
+.scene-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scene-label {
+  margin: 14px 0 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.scene-label label {
+  font-size: 14px;
+  font-weight: 580;
+}
+.scene-label input {
+  min-height: 38px;
+  max-width: 104px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  border: 1px solid #bbcce0;
+  color: #152745;
+  background: #fff;
+  font-size: 15px;
+}
+.scene-check {
+  min-height: 38px;
+  margin: 3px 0;
+}
+.dialog.sceneImport .scene-note {
+  background: #f2f6fc;
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+.dialog.sceneImport :is(.error, .scene-warning) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #963518;
+}
+.dialog.sceneImport .scene-warning {
+  margin: 9px 0;
+}
+.scene-warning svg {
+  flex: none;
+}
+.scene-bottom {
+  border-top: 1px solid var(--line);
+  padding: 13px 22px;
+}
+.dialog.sceneImport .error {
+  margin: 0 0 10px;
+  max-height: 16dvh;
+  overflow: auto;
+}
+.scene-actions {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.scene-actions button {
+  min-height: 42px;
+}
+.dialog.sceneImport :is(input, button, canvas):focus-visible {
+  outline: 3px solid #6597ef;
+  outline-offset: 2px;
+}
+.dialog.sceneImport canvas:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 730px) {
+  .dialog.sceneImport {
+    width: 100%;
+    max-height: 96dvh;
+  }
+  .dialog.sceneImport > .section-h,
+  .scene-bottom {
+    padding: 9px 14px;
+  }
+  .scene-scroll {
+    padding: 14px;
+  }
+  .scene-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+    gap: 16px;
+  }
+  .scene-stage {
+    position: static;
+  }
+  .scene-stage .review-view,
+  .scene-placeholder {
+    height: clamp(165px, 29dvh, 258px);
+    min-height: 165px;
+  }
+  .scene-content h2 {
+    font-size: 21px;
+  }
+  .scene-options button,
+  .scene-check {
+    min-height: 40px;
+  }
+  .scene-list {
+    max-height: 224px;
+  }
+  .scene-actions button {
+    font-size: 13px;
+    padding: 8px 12px;
+    white-space: normal;
+  }
+  .scene-label input {
+    font-size: 16px;
+  }
+}

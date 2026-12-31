@@ -1,0 +1,236 @@
+header .find-tools {
+  flex-shrink: 0;
+  height: 35px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
+  padding: 0 9px 0 11px;
+  gap: 8px;
+  margin: 0 9px;
+  color: #485a78;
+  font-size: 12.5px;
+  background: #f8fafd;
+}
+.find-tools kbd,
+.command-row kbd {
+  font-weight: 500;
+  font-family: inherit;
+  border: 1px solid #d5deeb;
+  font-size: 11px;
+  line-height: 18px;
+  background: #fff;
+  color: #556887;
+  border-radius: 5px;
+  text-align: center;
+  min-width: 20px;
+  padding: 0 4px;
+}
+.find-tools kbd {
+  margin-left: 17px;
+}
+.command-shade.scrim {
+  z-index: 90;
+  align-items: start;
+  padding: min(13dvh, 116px) 12px 12px;
+  grid-template-columns: minmax(0, 1fr);
+  background: #13233b40;
+}
+.command-palette {
+  box-shadow:
+    0 12px 65px #11254638,
+    0 1px 6px #192f5412;
+  background: white;
+  width: min(560px, 100%);
+  max-height: min(74dvh, 546px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.command-prompt,
+.command-row,
+.command-legend,
+.command-footer {
+  display: flex;
+  align-items: center;
+}
+.command-prompt {
+  padding: 11px 13px 11px 21px;
+  gap: 14px;
+  color: var(--blue);
+  border-bottom: 1px solid var(--stroke);
+}
+.command-prompt input {
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  height: 38px;
+  font:
+    500 16px/1.4 'Inter Variable',
+    sans-serif;
+  color: #192940;
+}
+.command-prompt .icon {
+  color: #647695;
+}
+.command-prompt input::placeholder {
+  color: #7b89a2;
+  opacity: 1;
+}
+.command-legend {
+  gap: 14px;
+  justify-content: space-between;
+  padding: 14px 21px 8px;
+  color: #617292;
+  font-size: 11.5px;
+  font-weight: 550;
+}
+.command-legend span:first-child {
+  white-space: nowrap;
+}
+.command-legend span:last-child {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.command-list {
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  padding: 2px 9px 8px;
+}
+.command-list .command-row {
+  min-height: 55px;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+.command-row > svg {
+  color: #536989;
+}
+.command-row > span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.command-row b,
+.command-row small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.command-row b {
+  font-weight: 570;
+  font-size: 13.5px;
+}
+.command-row small,
+.command-row em {
+  font-size: 11.5px;
+  color: #566b8b;
+  font-weight: 420;
+  font-style: normal;
+}
+.command-row em {
+  font-weight: 500;
+}
+.command-row > svg:last-child {
+  margin: 0 3px;
+  color: #8798b4;
+}
+.command-row[aria-disabled='true'] {
+  cursor: default;
+  color: #73839c;
+}
+.command-row[aria-disabled='true'] svg {
+  color: #8d9bb2;
+}
+.command-row[aria-disabled='true'] small {
+  color: #866126;
+}
+.command-list .command-row[aria-selected='true'] {
+  background: #eaf1ff;
+}
+.command-row[aria-selected='true'] > svg:first-child,
+.command-row[aria-selected='true'] b {
+  color: #1955dc;
+}
+.command-footer {
+  font-size: 11.5px;
+  gap: 21px;
+  padding: 11px 21px;
+  color: #536786;
+  border-top: 1px solid var(--stroke);
+  background: #fafbfe;
+}
+.command-empty {
+  margin: 15px auto 36px;
+  padding: 0 20px;
+  color: #657697;
+}
+@media (max-width: 1090px) {
+  header .find-tools {
+    height: 40px;
+    width: 40px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #324360;
+  }
+  header .find-tools span,
+  header .find-tools kbd {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  header .find-tools {
+    height: 44px;
+    width: 44px;
+  }
+}
+@media (max-width: 385px) {
+  header .find-tools {
+    display: none;
+  }
+}
+@media (max-width: 600px), (max-height: 480px) {
+  .command-shade.scrim {
+    padding: max(8px, env(safe-area-inset-top)) 8px 8px;
+  }
+  .command-palette {
+    max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - 12px);
+  }
+  .command-list {
+    padding-inline: 5px;
+  }
+  .command-prompt {
+    padding: 6px 8px 6px 16px;
+    gap: 10px;
+  }
+  .command-list .command-row {
+    padding-inline: 11px;
+    gap: 10px;
+  }
+  .command-row small {
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .command-legend {
+    padding: 10px 16px 5px;
+  }
+  .command-footer,
+  .command-row em,
+  .command-row kbd,
+  .command-row > svg:last-child {
+    display: none;
+  }
+}

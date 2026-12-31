@@ -1,0 +1,359 @@
+{
+  "id": "example05",
+  "combines": [
+    {
+      "id": "9hbvmou6e",
+      "a": "grip",
+      "b": "xyk45d0xx",
+      "op": "join",
+      "hidden": false,
+      "syncHeight": false
+    }
+  ],
+  "name": "Seated pin",
+  "modified": 0,
+  "features": [
+    {
+      "id": "grip",
+      "name": "Guide plate",
+      "shape": "rect",
+      "op": "new",
+      "body": "grip",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 70,
+      "d": 44,
+      "h": 14,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#148a91",
+      "hidden": false
+    },
+    {
+      "id": "xyk45d0xx",
+      "name": "Angled boss",
+      "shape": "circle",
+      "op": "new",
+      "body": "xyk45d0xx",
+      "x": 0,
+      "y": 0,
+      "z": 4.105,
+      "w": 16,
+      "d": 16,
+      "h": 18,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "top",
+      "size": 0,
+      "color": "#f0a655",
+      "hidden": false,
+      "plane": "@-57.8477048587,20.5971572896",
+      "equalSides": false,
+      "symmetric": true
+    },
+    {
+      "id": "mqzat2op4",
+      "name": "Hole 1",
+      "shape": "circle",
+      "op": "cut",
+      "body": "grip",
+      "x": 0,
+      "y": 0,
+      "z": 12.105,
+      "w": 8.2,
+      "d": 8.2,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "9hbvmou6e",
+      "plane": "@-57.8477048587,20.5971572896",
+      "support": "xyk45d0xx",
+      "on": {
+        "of": "xyk45d0xx",
+        "key": "top"
+      },
+      "drill": {
+        "style": "plain",
+        "head": 12,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "zokbyyfyv",
+      "name": "Hole 2",
+      "shape": "circle",
+      "op": "cut",
+      "body": "grip",
+      "x": 26,
+      "y": 14,
+      "z": 4,
+      "w": 5.5,
+      "d": 5.5,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "9hbvmou6e",
+      "plane": "xy",
+      "support": "grip",
+      "on": {
+        "of": "grip",
+        "key": "top"
+      },
+      "drill": {
+        "style": "bore",
+        "head": 9.5,
+        "depth": 3.5,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "ofa9ncxf4",
+      "name": "Hole 3",
+      "shape": "circle",
+      "op": "cut",
+      "body": "grip",
+      "x": -26,
+      "y": 14,
+      "z": 4,
+      "w": 5.5,
+      "d": 5.5,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "9hbvmou6e",
+      "plane": "xy",
+      "support": "grip",
+      "on": {
+        "of": "grip",
+        "key": "top"
+      },
+      "drill": {
+        "style": "bore",
+        "head": 9.5,
+        "depth": 3.5,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "d5y0vs2ut",
+      "name": "Hole 4",
+      "shape": "circle",
+      "op": "cut",
+      "body": "grip",
+      "x": 26,
+      "y": -14,
+      "z": 4,
+      "w": 5.5,
+      "d": 5.5,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "9hbvmou6e",
+      "plane": "xy",
+      "support": "grip",
+      "on": {
+        "of": "grip",
+        "key": "top"
+      },
+      "drill": {
+        "style": "bore",
+        "head": 9.5,
+        "depth": 3.5,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "knq5zigq5",
+      "name": "Hole 5",
+      "shape": "circle",
+      "op": "cut",
+      "body": "grip",
+      "x": -26,
+      "y": -14,
+      "z": 4,
+      "w": 5.5,
+      "d": 5.5,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "9hbvmou6e",
+      "plane": "xy",
+      "support": "grip",
+      "on": {
+        "of": "grip",
+        "key": "top"
+      },
+      "drill": {
+        "style": "bore",
+        "head": 9.5,
+        "depth": 3.5,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "k16u3ye2j",
+      "name": "Pin collar",
+      "shape": "circle",
+      "op": "new",
+      "body": "k16u3ye2j",
+      "x": 0,
+      "y": 0,
+      "z": -27.105,
+      "w": 14,
+      "d": 14,
+      "h": 5,
+      "rotation": 117.8477048587,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#f2aa44",
+      "hidden": false,
+      "plane": "@122.1522951413,159.4028427104"
+    },
+    {
+      "id": "nx8mcgzfc",
+      "name": "Gauge stem",
+      "shape": "circle",
+      "op": "join",
+      "body": "k16u3ye2j",
+      "x": 0,
+      "y": 0,
+      "z": -22.105,
+      "w": 8,
+      "d": 8,
+      "h": 36,
+      "rotation": 117.8477048587,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#f2aa44",
+      "hidden": false,
+      "plane": "@122.1522951413,159.4028427104",
+      "support": "k16u3ye2j",
+      "on": {
+        "of": "k16u3ye2j",
+        "key": "top"
+      }
+    },
+    {
+      "id": "hr1j43b5l",
+      "name": "Drive socket",
+      "shape": "polygon",
+      "op": "cut",
+      "body": "k16u3ye2j",
+      "x": 0,
+      "y": 0,
+      "z": -27.104999999999997,
+      "w": 5,
+      "d": 5.774,
+      "h": 3,
+      "rotation": 117.8477048587,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#f2aa44",
+      "hidden": false,
+      "plane": "@122.1522951413,159.4028427104",
+      "support": "k16u3ye2j",
+      "on": {
+        "of": "k16u3ye2j",
+        "key": "bottom"
+      },
+      "points": [
+        [
+          0.5,
+          0.24997846778213786
+        ],
+        [
+          0,
+          0.49995693556427584
+        ],
+        [
+          -0.5,
+          0.24997846778213786
+        ],
+        [
+          -0.5,
+          -0.24997846778213795
+        ],
+        [
+          0,
+          -0.49995693556427584
+        ],
+        [
+          0.5,
+          -0.24997846778213814
+        ]
+      ]
+    }
+  ],
+  "selected": "",
+  "planes": [
+    {
+      "plane": "@-57.8477048587,20.5971572896",
+      "level": 13.10507787524524,
+      "anchor": [
+        11.666666666666835,
+        -7.333333333333604,
+        9.333333333334192
+      ],
+      "name": "Diagonal datum",
+      "id": "j6g8axdo4"
+    },
+    {
+      "plane": "@-57.8477048587,20.5971572896",
+      "level": 19.455077875245237,
+      "anchor": [
+        12.855484445349136,
+        -9.224634344872337,
+        15.277422226751032
+      ],
+      "name": "Quarter inch offset",
+      "id": "21s8aihmm"
+    }
+  ]
+}

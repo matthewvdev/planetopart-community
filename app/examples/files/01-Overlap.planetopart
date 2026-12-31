@@ -1,0 +1,82 @@
+{
+  "name": "Overlap study",
+  "features": [
+    {
+      "id": "blank",
+      "name": "Square blank",
+      "shape": "rect",
+      "op": "new",
+      "body": "blank",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 80,
+      "d": 80,
+      "h": 14,
+      "rotation": 0,
+      "radius": 3,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 1.2,
+      "color": "#6c9ccd",
+      "hidden": false
+    },
+    {
+      "id": "disc",
+      "name": "Circular limit",
+      "shape": "circle",
+      "op": "new",
+      "body": "disc",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 94,
+      "d": 94,
+      "h": 14,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 1.2,
+      "color": "#b3c1d3",
+      "hidden": false
+    },
+    {
+      "id": "slot",
+      "name": "Center slot",
+      "shape": "rect",
+      "op": "new",
+      "body": "slot",
+      "x": 0,
+      "y": 0,
+      "z": -4,
+      "w": 50,
+      "d": 18,
+      "h": 22,
+      "rotation": 30,
+      "radius": 9,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false
+    }
+  ],
+  "combines": [
+    {
+      "id": "crop",
+      "a": "blank",
+      "b": "disc",
+      "op": "intersect",
+      "hidden": false
+    },
+    {
+      "id": "recess",
+      "a": "blank",
+      "b": "slot",
+      "op": "cut",
+      "hidden": false
+    }
+  ],
+  "selected": ""
+}

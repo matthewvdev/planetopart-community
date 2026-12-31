@@ -1,0 +1,368 @@
+.builder-tabs {
+  display: flex;
+  align-items: stretch;
+  padding: 0 20px;
+  gap: 20px;
+  border-bottom: 1px solid var(--stroke);
+  flex: none;
+}
+.builder-tabs button {
+  color: #526986;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  border-radius: 0;
+  padding: 0 5px;
+  min-height: 45px;
+  font-size: 14px;
+  font-weight: 550;
+  gap: 7px;
+}
+.builder-tabs button[aria-pressed='true'] {
+  color: #1655d3;
+  border-color: #235fe3;
+}
+.mechanical .bin-preview {
+  background-color: #f2f7fd;
+  background-image: radial-gradient(#3156831c 0.8px, transparent 0.9px);
+  background-size: 18px 18px;
+}
+.mechanical .bin-head {
+  min-height: 34px;
+}
+.mechanical .bin-paper {
+  position: relative;
+  min-width: 0;
+}
+.mechanical .cad-miniature {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  height: 100%;
+}
+.mechanical .bin-sizes.two > * {
+  width: 100%;
+}
+.mechanical .bin-sizes.two input {
+  min-width: 0;
+}
+.mechanical select {
+  display: block;
+  width: 100%;
+  height: 38px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+.mechanical .bin-shapes {
+  margin: 10px 0;
+}
+.mechanical .bin-split {
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.mechanical .bin-split .bin-head {
+  min-height: 21px;
+  color: #364d6a;
+}
+.mechanical .bin-split .bin-head b {
+  font-size: 14px;
+}
+.seat-list {
+  margin-top: 10px;
+}
+.part-summary {
+  text-align: center;
+  color: #223e61;
+  font-variant-numeric: tabular-nums;
+  margin-top: 10px;
+}
+.part-summary > b {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.part-measures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  margin: 8px auto 0;
+}
+.part-measures span,
+.part-summary p {
+  font-size: 12px;
+  color: #49617e;
+}
+.part-summary p {
+  margin: 8px 0 0;
+}
+.part-measures b {
+  font-weight: 640;
+  color: #203c5f;
+  white-space: nowrap;
+}
+.gear-presets,
+.hardware-options {
+  display: grid;
+  gap: 6px;
+  margin-top: 11px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(74px, 1.25fr);
+}
+.gear-presets button,
+.hardware-options button {
+  color: #364f72;
+  min-height: 34px;
+  border: 1px solid #d8e2ef;
+  padding: 4px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  border-radius: 9px;
+}
+.hardware-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.hardware-options button {
+  padding: 8px 10px;
+  min-height: 50px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+}
+.hardware-options button svg {
+  flex: none;
+}
+.hardware-options button[aria-pressed='true'],
+.gear-presets button[aria-pressed='true'] {
+  border-color: #5e89ed;
+  background: #eef5ff;
+  color: #124dcb;
+}
+.mechanical-footer .fit-advice {
+  color: #964800;
+}
+.part-spin,
+.gear-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #46638b;
+  font-size: 12px;
+  width: min(100%, 270px);
+  margin-inline: auto;
+  flex: none;
+}
+.gear-player input,
+.part-spin input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #2561e1;
+  background: transparent;
+  cursor: pointer;
+  height: 38px;
+  border: 0;
+  padding: 0;
+  touch-action: pan-y;
+}
+.gear-player button,
+.part-spin button {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  flex: none;
+}
+.gear-player output {
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.gear-motion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+.gear-motion svg[role='img'] {
+  width: 100%;
+  min-height: 0;
+  display: block;
+  flex: 1;
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .builder-tabs {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .builder-tabs button {
+    min-height: 42px;
+    flex: auto;
+    gap: 5px;
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .hardware-options button {
+    padding: 7px;
+    gap: 6px;
+  }
+  .mechanical .bin-paper {
+    height: clamp(154px, 27dvh, 228px);
+  }
+  .mechanical .bin-split {
+    margin-top: 16px;
+  }
+  .mechanical .bin-preview {
+    padding: 9px 14px 14px;
+  }
+  .mechanical .bin-tabs button {
+    min-height: 37px;
+    font-size: 12px;
+  }
+  .mechanical select {
+    height: 42px;
+    font-size: 14px;
+  }
+  .mechanical .bin-controls {
+    padding-top: 9px;
+  }
+  .part-summary {
+    margin-top: 6px;
+  }
+  .part-summary > b {
+    font-size: 14px;
+  }
+  .part-measures {
+    margin-top: 6px;
+    gap: 5px 9px;
+  }
+  .part-measures span {
+    font-size: 11px;
+  }
+  .gear-presets button {
+    min-height: 39px;
+  }
+}
+@media (max-width: 370px) {
+  .builder-tabs button {
+    font-size: 12px;
+  }
+  .builder-tabs svg {
+    width: 14px;
+  }
+  .mechanical .bin-preview {
+    padding-inline: 10px;
+  }
+  .mechanical .bin-tabs button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .mechanical .bin-head strong {
+    font-size: 12px;
+  }
+  .hardware-options button {
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 500px) {
+  .builder-tabs button {
+    min-height: 34px;
+  }
+  .mechanical-footer {
+    flex-direction: row;
+  }
+  .mechanical-footer p:not([role]) {
+    display: none;
+  }
+  .mechanical-footer > div {
+    flex: none;
+    margin-left: auto;
+  }
+  .mechanical-footer .bin-return {
+    display: none;
+  }
+  .mechanical .part-summary > b,
+  .mechanical .part-summary p {
+    display: none;
+  }
+}
+/* Keep the gear controls and the preview visible on phones held sideways. */
+@media (max-height: 500px) and (min-width: 520px) {
+  .dialog.builder:has(.mechanical) {
+    width: min(920px, 100%);
+  }
+  .dialog.builder > .section-h {
+    padding-block: 1px;
+  }
+  .builder-tabs button {
+    min-height: 32px;
+  }
+  .mechanical.bin-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(246px, 1fr);
+    overflow: hidden;
+  }
+  .mechanical .bin-controls {
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .mechanical .bin-preview {
+    padding: 5px 9px;
+    border-right: 1px solid var(--stroke);
+    border-bottom: 0;
+  }
+  .mechanical .bin-head {
+    min-height: 24px;
+  }
+  .mechanical .bin-head strong,
+  .mechanical .part-summary {
+    display: none;
+  }
+  .mechanical .bin-head .bin-tabs {
+    margin-inline: auto;
+    padding: 1px;
+  }
+  .mechanical .bin-tabs button {
+    min-height: 28px;
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .mechanical .bin-paper {
+    height: auto;
+    flex: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .mechanical .bin-field {
+    font-size: 11px;
+  }
+  .gear-player button,
+  .part-spin button {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .gear-player input,
+  .part-spin input {
+    height: 32px;
+  }
+  .mechanical-footer {
+    padding: 6px 10px;
+  }
+  .mechanical-footer button {
+    height: 36px;
+  }
+  .mechanical-footer p {
+    font-size: 11px;
+    line-height: 1.1;
+  }
+}

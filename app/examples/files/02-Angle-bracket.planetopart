@@ -1,0 +1,358 @@
+{
+  "name": "Angle bracket",
+  "features": [
+    {
+      "id": "foot",
+      "name": "Mounting foot",
+      "shape": "rect",
+      "op": "new",
+      "body": "foot",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 116,
+      "d": 78,
+      "h": 10,
+      "rotation": 0,
+      "radius": 9,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 1,
+      "color": "#a4b7cb",
+      "hidden": false
+    },
+    {
+      "id": "back",
+      "name": "Vertical plate",
+      "shape": "rect",
+      "op": "new",
+      "body": "back",
+      "x": 0,
+      "y": 39,
+      "z": -34,
+      "w": 100,
+      "d": 68,
+      "h": 12,
+      "rotation": 0,
+      "radius": 10,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 1.2,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "plane": "xz"
+    },
+    {
+      "id": "braceLeft",
+      "name": "Left gusset",
+      "shape": "polygon",
+      "op": "new",
+      "body": "braceLeft",
+      "x": 6,
+      "y": 27,
+      "z": -42.5,
+      "w": 40,
+      "d": 40,
+      "h": 7,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "plane": "yz",
+      "points": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.4,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.4
+        ]
+      ]
+    },
+    {
+      "id": "braceRight",
+      "name": "Right gusset",
+      "shape": "polygon",
+      "op": "new",
+      "body": "braceRight",
+      "x": 6,
+      "y": 27,
+      "z": 35.5,
+      "w": 40,
+      "d": 40,
+      "h": 7,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "plane": "yz",
+      "points": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.4,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.4
+        ]
+      ]
+    },
+    {
+      "id": "ring",
+      "name": "Raised collar",
+      "shape": "circle",
+      "op": "join",
+      "body": "foot",
+      "x": 0,
+      "y": 43,
+      "z": -22,
+      "w": 46,
+      "d": 46,
+      "h": 9,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "top",
+      "size": 1.5,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xz",
+      "support": "back",
+      "on": {
+        "of": "back",
+        "key": "top"
+      }
+    },
+    {
+      "id": "passage",
+      "name": "Shaft opening",
+      "shape": "circle",
+      "op": "cut",
+      "body": "foot",
+      "x": 0,
+      "y": 43,
+      "z": -23,
+      "w": 28,
+      "d": 28,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xz",
+      "support": "ring",
+      "on": {
+        "of": "ring",
+        "key": "top"
+      },
+      "drill": {
+        "style": "bore",
+        "head": 36,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "seatLeft",
+      "name": "Left countersink",
+      "shape": "circle",
+      "op": "cut",
+      "body": "foot",
+      "x": -38,
+      "y": -24,
+      "z": 0,
+      "w": 8,
+      "d": 8,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xy",
+      "support": "foot",
+      "on": {
+        "of": "foot",
+        "key": "top"
+      },
+      "drill": {
+        "style": "sink",
+        "head": 16,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "fixLeft",
+      "name": "Left through hole",
+      "shape": "circle",
+      "op": "cut",
+      "body": "foot",
+      "x": -37,
+      "y": 59,
+      "z": -32,
+      "w": 8,
+      "d": 8,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xz",
+      "support": "back",
+      "on": {
+        "of": "back",
+        "key": "top"
+      },
+      "drill": {
+        "style": "plain",
+        "head": 12,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "seatRight",
+      "name": "Right countersink",
+      "shape": "circle",
+      "op": "cut",
+      "body": "foot",
+      "x": 38,
+      "y": -24,
+      "z": 0,
+      "w": 8,
+      "d": 8,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xy",
+      "support": "foot",
+      "on": {
+        "of": "foot",
+        "key": "top"
+      },
+      "drill": {
+        "style": "sink",
+        "head": 16,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    },
+    {
+      "id": "fixRight",
+      "name": "Right through hole",
+      "shape": "circle",
+      "op": "cut",
+      "body": "foot",
+      "x": 37,
+      "y": 59,
+      "z": -32,
+      "w": 8,
+      "d": 8,
+      "h": 10,
+      "rotation": 0,
+      "radius": 0,
+      "finish": "chamfer",
+      "rim": "both",
+      "size": 0,
+      "color": "#b3c1d3",
+      "hidden": false,
+      "after": "addRight",
+      "plane": "xz",
+      "support": "back",
+      "on": {
+        "of": "back",
+        "key": "top"
+      },
+      "drill": {
+        "style": "plain",
+        "head": 12,
+        "depth": 3,
+        "angle": 90,
+        "side": 1
+      },
+      "through": true
+    }
+  ],
+  "combines": [
+    {
+      "id": "upright",
+      "a": "foot",
+      "b": "back",
+      "op": "join",
+      "hidden": false
+    },
+    {
+      "id": "addLeft",
+      "a": "foot",
+      "b": "braceLeft",
+      "op": "join",
+      "hidden": false
+    },
+    {
+      "id": "addRight",
+      "a": "foot",
+      "b": "braceRight",
+      "op": "join",
+      "hidden": false
+    }
+  ],
+  "selected": ""
+}

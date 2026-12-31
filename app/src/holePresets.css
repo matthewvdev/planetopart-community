@@ -1,0 +1,49 @@
+.hole-panel .hole-presets {
+  margin: 12px 0;
+}
+.hole-panel .hole-presets .choice {
+  min-width: 0;
+}
+.hole-panel .hole-presets .choice:has(select:disabled) {
+  background: white;
+  color: #68758b;
+}
+.hole-panel .hole-presets select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.hole-panel .hole-presets p {
+  margin: 7px 0 0;
+  color: #2552a7;
+  font-variant-numeric: tabular-nums;
+}
+@media (pointer: coarse) {
+  .hole-panel .hole-presets .choice {
+    height: 44px;
+  }
+  .hole-panel .hole-presets .loft-field {
+    grid-template-rows: 18px 44px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .loft-panel.hole-panel:has(.hole-presets) {
+    min-height: clamp(260px, 56dvh, 320px);
+  }
+}
+@media (max-height: 730px) and (orientation: portrait), (max-height: 350px) and (orientation: landscape) {
+  .hole-panel .loft-scroll:has(.hole-presets) {
+    padding-top: 5px;
+  }
+  .hole-panel .loft-scroll:has(.hole-presets) .hole-styles {
+    margin-bottom: 0;
+  }
+  .hole-panel .loft-scroll:has(.hole-presets) .drill-layout {
+    margin-top: 5px;
+  }
+  .hole-panel .hole-presets {
+    margin-block: 5px;
+  }
+  .hole-panel .hole-presets p {
+    margin-top: 2px;
+  }
+}

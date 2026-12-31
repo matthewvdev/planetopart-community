@@ -1,0 +1,232 @@
+.dialog.artwork:has(.pic-measure) {
+  width: min(620px, 100%);
+}
+.dialog.artwork:has(.art-picture) {
+  width: min(490px, 100%);
+}
+.art-pick-fill {
+  cursor: pointer;
+  pointer-events: fill;
+}
+.art-pick-fill:hover {
+  filter: brightness(1.12);
+}
+.art-ruler,
+.pic-toggles button,
+.pic-heading button {
+  color: #1d57bf;
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 40px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+.art-ruler {
+  margin-top: 9px;
+  border-radius: 9px;
+  width: 100%;
+  background: #eff5ff;
+  border: 1px solid #dce8ff;
+  min-height: 42px;
+}
+.art-ruler strong {
+  font-weight: 600;
+}
+.art-ruler span {
+  margin-left: auto;
+  color: #365784;
+  font-size: 12px;
+}
+.art-tracing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: 7px;
+  border: none;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.art-tracing > div {
+  color: #455b77;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+}
+.art-tracing .choice {
+  margin-top: 5px;
+  width: 100%;
+  height: 40px;
+}
+.art-tracing .choice select {
+  padding: 0 20px 0 8px;
+  font-size: 13px;
+}
+.art-tracing .choice svg {
+  right: 4px;
+}
+.dialog.artwork .art-picture .art-hint + .art-hint {
+  margin: 3px 0;
+}
+.pic-heading,
+.pic-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pic-heading {
+  font-size: 15px;
+}
+.pic-heading button {
+  margin-right: -8px;
+}
+.dialog.artwork .pic-instruction {
+  color: #154caa;
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0 0 12px;
+}
+.pic-stage {
+  width: 100%;
+  position: relative;
+  height: clamp(168px, 38dvh, 380px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: crosshair;
+  background: #eaf1fa;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #d6e2f1;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pic-stage:focus-visible {
+  outline: 2px solid #608fff;
+  outline-offset: 2px;
+}
+.pic-frame {
+  position: relative;
+  pointer-events: none;
+  flex: none;
+  background: repeating-conic-gradient(#f1f5fb 0 25%, white 25% 50%) 0 0 / 16px 16px;
+}
+.pic-frame :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pic-stage small,
+.pic-snap {
+  position: absolute;
+  top: 8px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #10213bd9;
+  color: white;
+  font-size: 12px;
+  pointer-events: none;
+}
+.pic-snap {
+  left: 8px;
+}
+.pic-toggles {
+  margin-top: 9px;
+}
+.pic-toggles button {
+  color: #516885;
+  border: 1px solid #d7e3f2;
+  border-radius: 9px;
+  flex: 1;
+}
+.pic-toggles button[aria-pressed='true'] {
+  color: #1e56c0;
+  background: #eef5ff;
+  border-color: #89b3ff;
+}
+.pic-known {
+  margin-top: 12px;
+  gap: 15px;
+}
+.pic-known > div {
+  flex: 1;
+  color: #4a617b;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  align-self: stretch;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 5px;
+}
+.pic-known small {
+  font-size: 13px;
+  font-weight: 550;
+}
+.pic-known strong {
+  display: flex;
+  align-items: center;
+  color: #172e4d;
+  font-weight: 600;
+}
+.pic-keys {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pic-stage:focus-visible ~ #pic-help .pic-keys {
+    display: inline;
+  }
+}
+@media (max-width: 375px) {
+  .art-tracing {
+    gap: 4px;
+  }
+  .art-tracing > div {
+    font-size: 12px;
+  }
+  .art-tracing .choice select {
+    padding-inline: 5px 17px;
+    font-size: 12px;
+  }
+  .art-tracing .choice svg {
+    right: 3px;
+    width: 13px;
+  }
+  .art-ruler {
+    font-size: 12.5px;
+    padding-inline: 7px;
+  }
+  .art-ruler span {
+    font-size: 11px;
+  }
+  .pic-known {
+    gap: 10px;
+  }
+  .pic-known strong {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .pic-stage {
+    height: 47dvh;
+  }
+}
+@media (min-height: 501px) and (max-height: 680px) {
+  .pic-stage {
+    height: max(130px, calc(100dvh - 412px));
+  }
+  .pic-measure .art-buttons {
+    padding: 8px 0 11px;
+  }
+  .pic-measure .pic-heading,
+  .pic-measure .pic-toggles button {
+    min-height: 36px;
+  }
+  .pic-measure .pic-instruction {
+    margin-bottom: 8px;
+  }
+}

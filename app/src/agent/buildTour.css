@@ -1,0 +1,309 @@
+.dialog.agent .review-caption .tour-launch {
+  background: #e9f1ff;
+  color: #174db9;
+  border-radius: 9px;
+  padding: 5px 10px;
+}
+.dialog.agent .review-hint {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.build-tour {
+  overscroll-behavior: contain;
+}
+.tour-nav {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 8px;
+  margin-top: 15px;
+}
+.tour-nav select {
+  min-width: 0;
+  color: #112b54;
+  border: 1px solid #cedbee;
+  background: #f7faff;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 610;
+  font-size: 15px;
+  padding: 0 10px;
+  text-overflow: ellipsis;
+}
+.tour-nav .agent-secondary {
+  padding: 0;
+  min-height: 40px;
+}
+.tour-nav button:disabled {
+  opacity: 0.44;
+}
+.tour-track {
+  height: 4px;
+  background: #e6edf6;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.tour-track div {
+  background: #2c66f7;
+  height: 100%;
+  border-radius: inherit;
+}
+.tour-scene {
+  position: relative;
+}
+.tour-scene:has(.tour-loading) .review-view {
+  visibility: hidden;
+}
+.tour-scene .review-view,
+.tour-scene {
+  height: clamp(235px, 39dvh, 380px);
+}
+.tour-loading {
+  position: absolute;
+  inset: 0;
+  min-height: 110px;
+  background: #f0f5fc;
+  color: #435578;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 16px;
+}
+.tour-compare {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #ecf1f8;
+}
+.tour-compare button {
+  border-radius: 8px;
+  min-height: 34px;
+  font-size: 13px;
+  color: #405778;
+  font-weight: 560;
+}
+.tour-compare button[aria-pressed='true'] {
+  color: #0b50ca;
+  background: white;
+  box-shadow: 0 1px 4px #0c2d611c;
+}
+.tour-compare button:disabled {
+  opacity: 0.6;
+}
+.tour-effect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #233b5f;
+  font-size: 12px;
+  line-height: 1.5;
+  gap: 4px 10px;
+  padding: 7px 3px;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.tour-effect span {
+  color: #184fd8;
+}
+.tour-info {
+  overflow-wrap: anywhere;
+}
+.tour-info h3 {
+  margin: 6px 0 9px;
+  font-size: 22px;
+  line-height: 1.16;
+}
+.tour-operation {
+  font-size: 12px;
+  font-weight: 610;
+  letter-spacing: 0.025em;
+  color: #2d5087;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tour-operation i {
+  display: block;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0d326420;
+}
+.dialog.agent .tour-info p {
+  font-size: 14px;
+  margin-top: 9px;
+}
+.dialog.agent .tour-info h3 + p {
+  color: #193258;
+}
+.tour-links {
+  padding: 13px 15px;
+  background: #f0f5fd;
+  border-radius: 13px;
+  margin-top: 15px;
+}
+.tour-links h4 {
+  font-size: 12px;
+  font-weight: 660;
+  color: #405875;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.tour-links > div {
+  margin: 8px 0 1px;
+}
+.tour-links b {
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.tour-links b strong {
+  color: #124dc1;
+  font-weight: 640;
+}
+.tour-links code {
+  font-size: 12px;
+  display: block;
+  line-height: 1.6;
+  margin-top: 2px;
+  color: #26446d;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.tour-links section {
+  border-top: 1px solid #d6e1f1;
+  margin-top: 12px;
+  padding-top: 9px;
+}
+.tour-links .agent-link {
+  padding: 0 2px;
+  text-align: left;
+}
+.tour-links .agent-link svg {
+  flex: none;
+}
+.dialog.agent .tour-info .tour-tip {
+  margin-top: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #165779;
+  font-size: 13px;
+}
+.tour-tip svg {
+  margin-top: 1px;
+  flex: none;
+}
+@media (max-width: 730px) {
+  .build-tour .review-heading span {
+    display: none;
+  }
+  .build-tour .tour-nav {
+    margin-top: 9px;
+    gap: 5px;
+  }
+  .build-tour .tour-nav select {
+    font-size: 16px;
+    padding: 0 3px;
+  }
+  .tour-scene .review-view,
+  .tour-scene {
+    height: clamp(166px, 33dvh, 295px);
+  }
+  .tour-compare {
+    margin-top: 6px;
+  }
+  .tour-compare button {
+    min-height: 36px;
+  }
+  .tour-effect {
+    padding: 4px 1px;
+    gap: 0 7px;
+  }
+  .build-tour .review-columns {
+    gap: 8px;
+  }
+  .tour-info h3 {
+    font-size: 20px;
+  }
+  .agent-commit.tour-commit span {
+    max-width: 106px;
+  }
+  .agent-commit.tour-commit button {
+    white-space: normal;
+  }
+}
+@media (max-width: 380px) {
+  .build-tour {
+    padding: 11px 13px;
+  }
+  .dialog.agent .review-caption .tour-launch {
+    padding-inline: 5px;
+  }
+  .review-caption .agent-link {
+    min-height: 39px;
+    gap: 4px;
+  }
+}
+@media (max-height: 490px) {
+  .tour-scene .review-view,
+  .tour-scene {
+    height: 180px;
+  }
+}
+
+.dialog.agent .tour-info h3 {
+  font-size: 21px;
+  margin: 6px 0 9px;
+}
+.tour-effect .tour-more {
+  display: none;
+}
+@media (max-width: 730px) {
+  .dialog.agent .build-tour .review-heading h2 {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+  }
+  .build-tour .review-heading {
+    flex-wrap: nowrap;
+  }
+  .tour-effect .tour-more {
+    display: flex;
+    padding: 0;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .tour-effect span {
+    display: none;
+  }
+  .tour-effect {
+    gap: 1px 6px;
+  }
+  .build-tour .tour-info {
+    scroll-margin-top: 12px;
+  }
+  .build-tour .tour-nav {
+    margin-top: 6px;
+  }
+  .dialog.agent:has(.build-tour) > .section-h {
+    min-height: 42px;
+    padding: 4px 14px;
+    font-size: 16px;
+  }
+}
+.review-left:not(:has(.review-view canvas[tabindex])) .tour-effect span {
+  display: none;
+}

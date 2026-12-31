@@ -1,0 +1,27 @@
+{
+  "name": "planetopart-native",
+  "version": "0.1.0",
+  "description": "Native hosts for PlaneToPart",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync": "node sync.mjs",
+    "ios": "node sync.mjs ios && cap open ios",
+    "android": "node sync.mjs android && cap open android",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/share": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "sharp": "0.35.6"
+  }
+}

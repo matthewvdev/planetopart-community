@@ -1,0 +1,134 @@
+.sculpt-layers {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding: 3px 0;
+}
+.sculpt-layers summary {
+  cursor: pointer;
+  font-weight: 620;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  line-height: 1.4;
+}
+.sculpt-layers summary span {
+  flex: 1;
+  font-weight: 470;
+  font-size: 11px;
+  color: var(--sub);
+}
+.sculpt-layers[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.sculpt-layers summary::-webkit-details-marker {
+  display: none;
+}
+.sculpt-layers .layer-row {
+  display: grid;
+  grid-template-columns: 37px minmax(0, 1fr);
+  border-radius: 9px;
+  margin-bottom: 4px;
+  background: #f4f7fb;
+}
+.sculpt-layers .layer-row[data-active='true'] {
+  background: #e5eeff;
+  box-shadow: inset 0 0 0 1px #b7d1ff;
+  color: #1749bd;
+}
+.sculpt-layers .layer-row button {
+  padding: 4px 7px;
+  min-height: 37px;
+  color: inherit;
+  min-width: 0;
+  display: flex;
+  gap: 7px;
+  text-align: left;
+  border: 0;
+  background: none;
+}
+.sculpt-layers .layer-row button:hover {
+  background: #265bbf0f;
+}
+.sculpt-layers .layer-row button span {
+  flex: 1;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.sculpt-layers .layer-row small {
+  font-size: 11px;
+  color: #405d87;
+  font-weight: 540;
+}
+.layer-actions,
+.layer-controls > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 6px 0;
+}
+.sculpt-layers .layer-controls > div input {
+  flex: 1;
+  min-width: 0;
+}
+.sculpt-layers .layer-actions button,
+.sculpt-layers .layer-controls button {
+  padding: 6px 8px;
+  min-height: 36px;
+  font-size: 12px;
+  color: #1954c5;
+  background: #f0f5fb;
+  border-radius: 8px;
+  gap: 4px;
+  display: flex;
+  align-items: center;
+}
+.sculpt-layers .layer-actions button {
+  flex: 1;
+}
+.sculpt-layers .layer-actions button:hover,
+.sculpt-layers .layer-controls button:hover {
+  background: #e0eafb;
+}
+.sculpt-layers .layer-controls button {
+  color: #b03737;
+}
+.sculpt-layers .layer-controls .sculpt-slider {
+  margin: 6px 0;
+}
+.sculpt-tools .sculpt-layers p {
+  margin: 5px 0 10px;
+  line-height: 1.48;
+}
+.sculpt-layers section {
+  padding: 5px 9px;
+  background: #fff7e5;
+  border-radius: 8px;
+}
+@media (max-width: 730px) {
+  .sculpt-layers .layer-row button,
+  .sculpt-layers .layer-actions button,
+  .sculpt-layers .layer-controls button {
+    min-height: 41px;
+  }
+  .sculpt-layers .layer-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+  .sculpt-layers .layer-controls > div input {
+    font-size: 16px;
+  }
+}
+.sculpt-layers .layer-export {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.sculpt-layers .layer-export strong {
+  font-size: 13px;
+  font-weight: 620;
+}
+.sculpt-layers .layer-export button {
+  color: #1747aa;
+  background: #ebf2ff;
+  font-weight: 630;
+}

@@ -1,0 +1,5 @@
+﻿Option,Barrel,Opening,Glass,Volume (mm³),X size (mm),Y size (mm),Z size (mm),Visible bodies,Changed bodies,First body,Second body,Minimum gap (mm),Fit result,Closest gap (mm),Overlap volume (mm^3)
+Original,32,32.4,26,241392.386,124,83.5,37.75,24,0,Main housing,Lens barrel,0.2,Clear,0.2,
+Option 1,28,28.4,22,242151.336,124,83.5,37.75,24,10,Main housing,Lens barrel,0.2,Clear,0.2,
+Option 2,36,36.4,30,240271.757,124,83.5,37.75,24,10,Main housing,Lens barrel,0.2,Clear,0.2,
+Option 3,40,40.4,34,238794.548,124,83.5,37.75,24,10,Main housing,Lens barrel,0.2,Clear,0.2,

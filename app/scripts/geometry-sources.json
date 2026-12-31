@@ -1,0 +1,32 @@
+[
+  {
+    "repository": "Open-Cascade-SAS/OCCT",
+    "revision": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "file": "occt-8.0.1.tar.gz",
+    "sha256": "dba62b81078dd43cec23feba89432be301582341001edad1b93342ad8bda35ea"
+  },
+  {
+    "repository": "sgenoud/replicad",
+    "revision": "5e4ad9bb5a35bb9ae0571e91c25fa1897ba0570c",
+    "file": "replicad-ocjs-1.2.1.tar.gz",
+    "sha256": "bc41a9a06fa1e709d1f9ce20c3f8907fb19ce51f2cda6542280575f5786827d4"
+  },
+  {
+    "repository": "taucad/opencascade.js",
+    "revision": "341fa789f49ce73db76a0209d89ae518cc64a52d",
+    "file": "bindings-3.1.0.tar.gz",
+    "sha256": "f66455fc901abf47990899eadb70d7c994f5cb9d45471cdbc427e2dd44330eff"
+  },
+  {
+    "repository": "Tencent/rapidjson",
+    "revision": "24b5e7a8b27f42fa16b96fc70aade9106cf7102f",
+    "file": "rapidjson-24b5e7a8.tar.gz",
+    "sha256": "2d2601a82d2d3b7e143a3c8d43ef616671391034bc46891a9816b79cf2d3e7a8"
+  },
+  {
+    "repository": "freetype/freetype",
+    "revision": "de8b92dd7ec634e9e2b25ef534c54a3537555c11",
+    "file": "freetype-2.13.0.tar.gz",
+    "sha256": "14791d34053acf30394912a8b963277bee60b35fbb3038795d86555ba0415a44"
+  }
+]

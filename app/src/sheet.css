@@ -1,0 +1,265 @@
+.sheet-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: white;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-rows: 58px minmax(0, 1fr);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+.sheet-top {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 15px;
+  border-bottom: 1px solid var(--stroke);
+}
+.sheet-top strong {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.sheet-top > svg {
+  color: var(--blue);
+}
+.sheet-top button,
+.paper-nav button {
+  min-height: 40px;
+  min-width: 40px;
+}
+.sheet-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--stroke);
+  padding-top: 12px;
+  overflow: hidden;
+}
+.sheet-scroll {
+  min-height: 0;
+  padding: 0 18px 10px;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet-side .tabs {
+  margin: 0 16px 7px;
+}
+.sheet-side .tabs button {
+  min-height: 38px;
+}
+.sheet-side p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #62718b;
+  margin: 9px 0;
+}
+.sheet-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  color: #405579;
+  font-size: 12px;
+  font-weight: 530;
+  min-width: 0;
+}
+.sheet-field input,
+.sheet-field .choice {
+  height: 40px;
+  background: #f7f9fc;
+  color: #203555;
+  border: 1px solid #dde4ee;
+  border-radius: 7px;
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+}
+.sheet-field input {
+  padding: 8px;
+  user-select: text;
+}
+.sheet-field .choice select {
+  padding-left: 8px;
+}
+.sheet-field + .sheet-pair .sheet-field,
+.sheet-pair + .sheet-field {
+  margin-top: 0;
+}
+.sheet-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.sheet-checks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+.sheet-checks input {
+  margin: 0;
+}
+.sheet-mark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid var(--stroke);
+  font-size: 12px;
+  min-height: 42px;
+}
+.sheet-mark span {
+  flex: 1;
+  text-transform: capitalize;
+}
+.sheet-mark strong {
+  font-weight: 550;
+  color: var(--blue);
+}
+.sheet-mark .icon {
+  min-width: 38px;
+  min-height: 38px;
+}
+.sheet-save {
+  padding: 13px 16px;
+  border-top: 1px solid var(--stroke);
+}
+.sheet-save p[role='alert'] {
+  color: #a94434;
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+.sheet-save button {
+  height: 44px;
+}
+.paper-space,
+.paper-empty {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #e5ebf2;
+}
+.paper-empty {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: #95401e;
+}
+.paper-window {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.paper-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  box-shadow: 0 6px 24px #2b40691e;
+  pointer-events: none;
+}
+.paper-content div,
+.paper-content svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.paper-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 12px 4px 20px;
+  background: #f9fbfd;
+  border-top: 1px solid var(--stroke);
+}
+.paper-nav span {
+  flex: 1;
+  font-size: 12px;
+  color: #465b78;
+  line-height: 1.4;
+}
+.paper-nav svg {
+  width: 18px;
+}
+.paper-point {
+  position: absolute;
+  background: var(--blue);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #1760ec88;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 950px) {
+  .sheet-workspace {
+    grid-template-columns: minmax(0, 1fr) min(42vw, 275px);
+    grid-template-rows: 48px minmax(0, 1fr);
+  }
+  .sheet-top {
+    padding: 3px 9px;
+    gap: 5px;
+  }
+  .sheet-scroll {
+    padding: 0 12px 8px;
+  }
+  .sheet-side {
+    padding-top: 6px;
+  }
+  .sheet-side .tabs {
+    margin: 0 10px 2px;
+  }
+  .sheet-save {
+    padding: 6px 10px;
+  }
+  .paper-nav {
+    padding: 2px 6px 2px 11px;
+  }
+  .paper-nav span {
+    font-size: 11px;
+  }
+  .sheet-field input,
+  .sheet-field select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .sheet-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 49px minmax(0, 1fr) min(335px, 47dvh);
+  }
+  .sheet-side {
+    border: none;
+    border-top: 1px solid var(--stroke);
+  }
+  .sheet-top > svg {
+    display: none;
+  }
+  .sheet-top strong {
+    font-size: 14px;
+  }
+  .sheet-checks label {
+    min-height: 41px;
+  }
+  .sheet-save button {
+    height: 40px;
+  }
+  .sheet-top .primary {
+    padding: 0 10px;
+  }
+}

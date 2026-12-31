@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="54mm" viewBox="0 0 96 54">
+  <title>Drive flange and matching washer</title>
+  <rect width="66" height="54" rx="9" fill="#316acd"/>
+  <circle cx="33" cy="27" r="10" fill="#fff"/>
+  <circle cx="10" cy="10" r="3" fill="#fff"/>
+  <circle cx="56" cy="10" r="3" fill="#fff"/>
+  <circle cx="10" cy="44" r="3" fill="#fff"/>
+  <circle cx="56" cy="44" r="3" fill="#fff"/>
+  <circle cx="84" cy="27" r="12" fill="#e97332"/>
+  <circle cx="84" cy="27" r="6" fill="#fff"/>
+</svg>

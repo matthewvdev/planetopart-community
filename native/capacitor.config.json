@@ -1,0 +1,11 @@
+{
+  "appId": "org.example.planetopart.local",
+  "appName": "PlaneToPart Local",
+  "webDir": "../app/dist",
+  "backgroundColor": "#f7f8fa",
+  "loggingBehavior": "none",
+  "ios": { "scrollEnabled": false, "contentInset": "never" },
+  "plugins": {
+    "SystemBars": { "style": "LIGHT", "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
+}

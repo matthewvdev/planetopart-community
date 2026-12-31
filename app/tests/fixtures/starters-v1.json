@@ -1,0 +1,481 @@
+[
+  {
+    "id": "dial",
+    "model": {
+      "name": "Indexing dial",
+      "units": "mm",
+      "variables": [
+        {
+          "name": "Shaft",
+          "formula": "30 mm"
+        },
+        {
+          "name": "Gap",
+          "formula": "0.25 mm"
+        },
+        {
+          "name": "Plate",
+          "formula": "8 mm"
+        },
+        {
+          "name": "Bore",
+          "formula": "Shaft + 2 * Gap"
+        }
+      ],
+      "features": [
+        {
+          "id": "base",
+          "name": "Mounting plate",
+          "shape": "box",
+          "width": 100,
+          "depth": 78,
+          "height": "Plate",
+          "corner": 10,
+          "edge": {
+            "kind": "fillet",
+            "size": 1.5
+          },
+          "color": "#aabdd4"
+        },
+        {
+          "id": "mounts",
+          "name": "Four mounting holes",
+          "shape": "hole",
+          "body": "base",
+          "diameter": 5.5,
+          "grid": {
+            "dx": 80,
+            "dy": 58
+          },
+          "recess": {
+            "kind": "counterbore",
+            "diameter": 10,
+            "depth": 3
+          }
+        },
+        {
+          "id": "socket",
+          "name": "Shaft opening",
+          "shape": "hole",
+          "body": "base",
+          "diameter": "Bore"
+        },
+        {
+          "id": "ring",
+          "name": "Bearing ring",
+          "shape": "cylinder",
+          "onTopOf": "base",
+          "diameter": "Shaft + 26",
+          "height": 4,
+          "edge": {
+            "kind": "chamfer",
+            "size": 0.6
+          },
+          "color": "#edac48"
+        },
+        {
+          "id": "fit",
+          "name": "Bearing bore",
+          "shape": "hole",
+          "body": "ring",
+          "diameter": "Bore"
+        },
+        {
+          "id": "stem",
+          "name": "Dial shaft",
+          "shape": "cylinder",
+          "diameter": "Shaft",
+          "height": "Plate + 4 + Gap",
+          "color": "#315bcc"
+        },
+        {
+          "id": "knob",
+          "name": "Finger dial",
+          "shape": "cylinder",
+          "op": "join",
+          "body": "stem",
+          "diameter": "Shaft + 15",
+          "height": 13,
+          "edge": {
+            "kind": "fillet",
+            "size": 2.2
+          }
+        },
+        {
+          "id": "mark",
+          "name": "Index groove",
+          "shape": "box",
+          "op": "cut",
+          "body": "stem",
+          "onTopOf": "knob",
+          "x": 0,
+          "y": -13,
+          "width": 2.5,
+          "depth": 14,
+          "corner": 1.25,
+          "height": 1.5
+        },
+        {
+          "id": "index",
+          "name": "Inlaid indicator",
+          "shape": "box",
+          "width": 2.25,
+          "depth": 13.75,
+          "height": 1.35,
+          "corner": 1.125,
+          "y": -13,
+          "z": "Plate + 4 + Gap + 13 - 1.5",
+          "color": "#fff1c5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "flange",
+    "model": {
+      "name": "Flange and bushing",
+      "units": "mm",
+      "variables": [
+        {
+          "name": "Bolts",
+          "formula": "6"
+        },
+        {
+          "name": "Pitch",
+          "formula": "78 mm"
+        },
+        {
+          "name": "Sleeve",
+          "formula": "34 mm"
+        },
+        {
+          "name": "Gap",
+          "formula": "0.2 mm"
+        }
+      ],
+      "features": [
+        {
+          "id": "flange",
+          "name": "Mounting flange",
+          "shape": "cylinder",
+          "diameter": "Pitch + 24",
+          "height": 10,
+          "edge": {
+            "kind": "chamfer",
+            "size": 1.5
+          },
+          "color": "#3972c8"
+        },
+        {
+          "id": "neck",
+          "name": "Raised boss",
+          "shape": "cylinder",
+          "op": "join",
+          "body": "flange",
+          "diameter": "Sleeve + 16",
+          "height": 12,
+          "edge": {
+            "kind": "fillet",
+            "size": 2,
+            "rim": "top"
+          }
+        },
+        {
+          "id": "pitch",
+          "name": "Countersunk fasteners",
+          "shape": "hole",
+          "body": "flange",
+          "diameter": 6.5,
+          "boltCircle": {
+            "count": "Bolts",
+            "pitchDiameter": "Pitch"
+          },
+          "recess": {
+            "kind": "countersink",
+            "diameter": 12,
+            "angle": 90
+          }
+        },
+        {
+          "id": "seat",
+          "name": "Bushing seat",
+          "shape": "hole",
+          "body": "flange",
+          "diameter": "Sleeve + 2 * Gap",
+          "onTopOf": "neck"
+        },
+        {
+          "id": "bushing",
+          "name": "Replaceable bushing",
+          "shape": "cylinder",
+          "diameter": "Sleeve",
+          "height": 24,
+          "edge": {
+            "kind": "chamfer",
+            "size": 0.5
+          },
+          "color": "#f5b655"
+        },
+        {
+          "id": "bore",
+          "name": "Center bore",
+          "shape": "hole",
+          "body": "bushing",
+          "diameter": "Sleeve - 9"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tray",
+    "model": {
+      "name": "Two-bin organizer",
+      "units": "mm",
+      "variables": [
+        {
+          "name": "Inside",
+          "formula": "45 mm"
+        },
+        {
+          "name": "Wall",
+          "formula": "2.4 mm"
+        },
+        {
+          "name": "Gap",
+          "formula": "0.6 mm"
+        },
+        {
+          "name": "Cup",
+          "formula": "Inside + 2 * Wall"
+        }
+      ],
+      "features": [
+        {
+          "id": "tray",
+          "name": "Outer tray",
+          "shape": "box",
+          "width": "2 * Cup + 3 * Gap + 2 * Wall",
+          "depth": "Cup + 2 * Gap + 2 * Wall",
+          "height": 16,
+          "corner": "Wall + 6",
+          "wall": "Wall",
+          "color": "#344668"
+        },
+        {
+          "id": "left",
+          "name": "Left cup",
+          "shape": "box",
+          "width": "Cup",
+          "depth": "Cup",
+          "height": 34,
+          "x": "-(Cup + Gap) / 2",
+          "z": "Wall",
+          "corner": 6,
+          "wall": "Wall",
+          "color": "#43aba4"
+        },
+        {
+          "id": "right",
+          "name": "Right cup",
+          "shape": "box",
+          "width": "Cup",
+          "depth": "Cup",
+          "height": 26,
+          "x": "(Cup + Gap) / 2",
+          "z": "Wall",
+          "corner": 6,
+          "wall": "Wall",
+          "color": "#ef9950"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lamp",
+    "model": {
+      "name": "Mushroom lamp · shape study",
+      "units": "mm",
+      "variables": [
+        {
+          "name": "Rise",
+          "formula": "48 mm"
+        }
+      ],
+      "features": [
+        {
+          "id": "foot",
+          "name": "Weighted foot",
+          "shape": "cylinder",
+          "diameter": 72,
+          "height": 10,
+          "edge": {
+            "kind": "fillet",
+            "size": 4
+          },
+          "color": "#24485a"
+        },
+        {
+          "id": "stem",
+          "name": "Lamp stem",
+          "shape": "cylinder",
+          "onTopOf": "foot",
+          "diameter": 14,
+          "height": "Rise",
+          "color": "#d39b4c"
+        },
+        {
+          "id": "shade",
+          "name": "Lofted shade",
+          "shape": "loft",
+          "onTopOf": "stem",
+          "color": "#e47750",
+          "sections": [
+            {
+              "z": 0,
+              "diameter": 110
+            },
+            {
+              "z": 8,
+              "diameter": 114
+            },
+            {
+              "z": 22,
+              "diameter": 103
+            },
+            {
+              "z": 36,
+              "diameter": 78
+            },
+            {
+              "z": 44,
+              "diameter": 46
+            },
+            {
+              "z": 46,
+              "diameter": 18
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "pebble",
+    "model": {
+      "name": "Pebble speaker · shape study",
+      "units": "mm",
+      "features": [
+        {
+          "id": "shell",
+          "name": "Hand-shaped shell",
+          "shape": "form",
+          "form": "pebble",
+          "width": 120,
+          "depth": 82,
+          "height": 44,
+          "color": "#4b89ba",
+          "strokes": [
+            {
+              "mode": "carve",
+              "direction": [
+                0.42,
+                -1,
+                0.02
+              ],
+              "radius": 16,
+              "mirror": "x",
+              "strength": 0.58,
+              "repeat": 6
+            },
+            {
+              "mode": "smooth",
+              "direction": [
+                0.42,
+                -1,
+                0.02
+              ],
+              "radius": 19,
+              "mirror": "x",
+              "strength": 0.7,
+              "repeat": 3
+            }
+          ]
+        },
+        {
+          "id": "speakerSeat",
+          "name": "Grille pocket",
+          "shape": "cylinder",
+          "op": "cut",
+          "body": "shell",
+          "diameter": 48.4,
+          "x": -19,
+          "z": 35,
+          "height": 15
+        },
+        {
+          "id": "knobSeat",
+          "name": "Knob pocket",
+          "shape": "cylinder",
+          "op": "cut",
+          "body": "shell",
+          "diameter": 18.4,
+          "x": 27,
+          "z": 36,
+          "height": 15
+        },
+        {
+          "id": "grille",
+          "name": "Speaker grille",
+          "shape": "cylinder",
+          "diameter": 48,
+          "x": -19,
+          "z": 35,
+          "height": 10,
+          "edge": {
+            "kind": "fillet",
+            "size": 2
+          },
+          "color": "#20354c"
+        },
+        {
+          "id": "vents",
+          "name": "Grille vents",
+          "shape": "hole",
+          "body": "grille",
+          "x": -19,
+          "diameter": 3,
+          "boltCircle": {
+            "count": 22,
+            "pitchDiameter": 38
+          }
+        },
+        {
+          "id": "inner",
+          "name": "Inner vents",
+          "shape": "hole",
+          "body": "grille",
+          "x": -19,
+          "diameter": 3,
+          "boltCircle": {
+            "count": 14,
+            "pitchDiameter": 24
+          }
+        },
+        {
+          "id": "control",
+          "name": "Volume knob",
+          "shape": "cylinder",
+          "diameter": 18,
+          "x": 27,
+          "z": 36,
+          "height": 13,
+          "edge": {
+            "kind": "fillet",
+            "size": 2
+          },
+          "color": "#f1b455"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,565 @@
+.toolbar .tool-help-launch {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 590;
+  letter-spacing: -0.02em;
+  color: #2158cf;
+  background: #f5f8fe;
+  border-top: 1px solid var(--stroke);
+  height: 38px;
+  min-height: 0;
+  padding: 0 3px;
+  border-radius: 0;
+}
+.toolbar .tool-help-launch:hover {
+  background: #e7efff;
+}
+.toolbar .tool-help-launch:focus-visible {
+  outline-offset: -2px;
+}
+.toolbar .tool-help-launch svg {
+  flex-shrink: 0;
+}
+[data-help-tool] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-help-tool] {
+  -webkit-touch-callout: none;
+}
+.what-tip {
+  position: fixed;
+  z-index: 96;
+  width: min(248px, calc(100vw - 18px));
+  padding: 13px 15px 9px;
+  border-radius: 12px;
+  border: 1px solid #d5e0ef;
+  box-shadow:
+    0 9px 24px #1d324822,
+    0 2px 4px #0001;
+  background: #fff;
+  display: grid;
+  gap: 4px;
+  color: #1b3050;
+  line-height: 1.43;
+  font-size: 12.5px;
+  white-space: normal;
+}
+.what-tip strong {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.what-tip span {
+  color: #4d617e;
+}
+.what-tip button {
+  color: #1551cf;
+  font-size: 12px;
+  font-weight: 600;
+  justify-self: start;
+  padding: 6px 0;
+  gap: 5px;
+}
+.command-pick {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 3px;
+}
+.command-pick .command-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.command-list .explain-command {
+  flex: none;
+  height: 39px;
+  width: 37px;
+  padding: 0;
+  color: #537096;
+}
+.command-list .explain-command:focus-visible {
+  outline-offset: -2px;
+}
+.command-pick:has([aria-selected='true']) .explain-command,
+.command-list .explain-command:hover {
+  color: #1559db;
+  background: #edf4ff;
+}
+.visual-guide {
+  padding: 0;
+  margin: auto;
+  color: #1c304c;
+  border: 0;
+  box-shadow: 0 12px 80px #10274742;
+  border-radius: 17px;
+  width: min(872px, calc(100vw - 36px));
+  max-width: none;
+  height: min(674px, calc(100dvh - 42px));
+  max-height: 95dvh;
+  background: white;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  outline: none;
+  letter-spacing: -0.01em;
+}
+.visual-guide[open] {
+  display: flex;
+  flex-direction: column;
+}
+.visual-guide::backdrop {
+  background: #0b224b57;
+}
+.visual-guide .guide-top,
+.guide-end,
+.guide-content,
+.guide-browser,
+.guide-search,
+.guide-related,
+.guide-adjust,
+.demo-pair,
+.guide-picker {
+  display: flex;
+  align-items: center;
+}
+.guide-top {
+  flex: none;
+  gap: 9px;
+  padding: 10px 16px 10px 23px;
+  border-bottom: 1px solid #dfe5ef;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  min-height: 58px;
+}
+.guide-top b {
+  font-weight: 650;
+}
+.guide-top > svg {
+  color: #235bd3;
+}
+.guide-top button {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  color: #536581;
+}
+.guide-content {
+  min-height: 0;
+  flex: auto;
+  align-items: stretch;
+}
+.guide-picker {
+  display: none;
+}
+.guide-browser {
+  align-items: stretch;
+  flex: none;
+  flex-direction: column;
+  width: 224px;
+  background: #f6f8fc;
+  border-right: 1px solid var(--stroke);
+}
+.guide-search {
+  color: #607898;
+  margin: 15px 13px 9px;
+  border: 1px solid #d5dfed;
+  border-radius: 9px;
+  padding: 0 9px;
+  background: white;
+  gap: 7px;
+}
+.guide-search:focus-within {
+  border-color: #1d57d6;
+}
+.guide-search input {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  height: 36px;
+  outline: 0;
+  box-shadow: none;
+  font-size: 13px;
+}
+.guide-search svg {
+  flex: none;
+}
+.guide-browser nav,
+.guide-detail {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 0;
+}
+.guide-browser nav {
+  padding: 0 10px 12px;
+  scroll-padding-block: 24px;
+  mask-image: linear-gradient(transparent, black 9px, black calc(100% - 10px), transparent);
+}
+.guide-browser nav strong,
+.guide-heading > span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 670;
+  color: #5c7190;
+  font-size: 10.8px;
+}
+.guide-browser nav strong {
+  margin: 13px 10px 5px;
+}
+.guide-browser nav button {
+  display: flex;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  width: 100%;
+  min-height: 35px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #40536e;
+  padding: 6px 10px;
+  line-height: 1.22;
+}
+.guide-browser nav button:hover {
+  background: #e9eef7;
+}
+.guide-browser nav button[aria-current='true'] {
+  color: #134bc4;
+  background: #deebff;
+  font-weight: 630;
+}
+.guide-browser nav p {
+  color: #50647d;
+  line-height: 1.5;
+  margin: 12px 9px;
+}
+.guide-detail {
+  flex: auto;
+  min-width: 0;
+  padding: 24px 30px 19px;
+}
+.guide-heading > span {
+  color: #275bc0;
+  margin-bottom: 3px;
+}
+.guide-detail h2 {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 26px;
+  font-weight: 690;
+  letter-spacing: -0.045em;
+}
+.guide-detail p {
+  margin: 6px 0 0;
+  color: #425875;
+  font-size: 14px;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+}
+.demo-pair {
+  position: relative;
+  gap: 11px;
+  align-items: stretch;
+  margin-top: 19px;
+  isolation: isolate;
+}
+.demo-pair figure {
+  border: 1px solid #dce5f1;
+  border-radius: 13px;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(158deg, #f9fbff, #edf3fc);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 12px 10px 13px 10px;
+}
+.demo-pair figure:nth-child(2) {
+  background: linear-gradient(158deg, #f5faff, #e3edff);
+  border-color: #c9dbf9;
+}
+.demo-pair figure span {
+  font-size: 12px;
+  color: #506584;
+  font-weight: 580;
+  align-self: flex-start;
+  margin-left: 4px;
+}
+.demo-pair figure:nth-child(2) span {
+  color: #1552cd;
+}
+.demo-pair figure figcaption {
+  font-size: 12.5px;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+.demo-pair .cad-miniature,
+.demo-pair .sample-sketch {
+  width: 100%;
+  height: clamp(115px, 19dvh, 161px);
+  object-fit: contain;
+  margin: 2px 0 8px;
+}
+.demo-pair .cad-miniature {
+  filter: drop-shadow(0 6px 4px #183a6c1c);
+}
+.sample-sketch .ghost {
+  stroke: #91a6bf;
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+  fill: none;
+}
+.demo-pair i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: 1px solid #d4dfed;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #225fe5;
+}
+.guide-adjust {
+  gap: 18px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #43546f;
+  font-weight: 550;
+  min-height: 36px;
+}
+.guide-adjust input[type='range'] {
+  appearance: auto;
+  padding: 0;
+  accent-color: #225ef0;
+  cursor: ew-resize;
+  min-width: 0;
+  flex: 1;
+  height: 30px;
+  border: none;
+  background: none;
+}
+.guide-adjust input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.guide-adjust output {
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+  text-align: right;
+  color: #1249b6;
+}
+.guide-adjust > svg {
+  margin-right: -9px;
+  flex: none;
+}
+.guide-steps {
+  margin-top: 15px;
+}
+.guide-steps b {
+  font-size: 14px;
+  font-weight: 640;
+}
+.guide-steps p {
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+.guide-detail .guide-need {
+  margin: 10px 0 0;
+  color: #8b4c07;
+  padding: 8px 11px;
+  background: #fff6e4;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.guide-related {
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  color: #536988;
+  font-size: 12px;
+}
+.guide-related span {
+  margin-right: 3px;
+}
+.guide-related button {
+  color: #1851bf;
+  background: #edf3ff;
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 580;
+}
+.guide-related button:hover:not(:disabled) {
+  background: #deebff;
+}
+.guide-end {
+  border-top: 1px solid #e1e6ef;
+  flex: none;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 20px;
+  color: #586e8e;
+  font-size: 12.5px;
+}
+.guide-end button.primary {
+  height: 37px;
+  min-width: 88px;
+  flex: none;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .toolbar .tool-help-launch {
+    width: 41px;
+    height: auto;
+    min-width: 41px;
+    border-left: 1px solid var(--stroke);
+    border-top: 0;
+  }
+  .toolbar .tool-help-launch span {
+    display: none;
+  }
+  .command-list .explain-command {
+    height: 43px;
+    width: 42px;
+  }
+}
+@media (max-width: 755px) {
+  .visual-guide {
+    width: min(545px, calc(100vw - 20px));
+    height: min(738px, calc(100dvh - 22px));
+    max-height: calc(100dvh - 22px);
+  }
+  .guide-browser {
+    display: none;
+  }
+  .guide-content {
+    flex-direction: column;
+  }
+  .guide-top {
+    padding: 7px 10px 7px 17px;
+    min-height: 50px;
+    font-size: 16px;
+  }
+  .guide-picker {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: #475d78;
+    padding: 10px 16px;
+    background: #f6f9fd;
+    border-bottom: 1px solid #e0e7f2;
+  }
+  .guide-picker select {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+    min-height: 40px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #c9d7eb;
+    font-weight: 590;
+    color: #1b3c69;
+    font-size: 15px;
+  }
+  .guide-detail {
+    padding: 15px 16px;
+  }
+  .guide-detail h2 {
+    font-size: 23px;
+  }
+  .guide-detail p {
+    font-size: 13px;
+  }
+  .demo-pair {
+    gap: 7px;
+    margin-top: 13px;
+  }
+  .demo-pair figure {
+    padding: 9px 5px;
+  }
+  .demo-pair .cad-miniature,
+  .demo-pair .sample-sketch {
+    height: clamp(100px, 31vw, 146px);
+    margin: 0 0 4px;
+  }
+  .demo-pair figure figcaption {
+    font-size: 11.5px;
+  }
+  .demo-pair i {
+    width: 25px;
+    height: 25px;
+  }
+  .guide-adjust {
+    margin-top: 6px;
+    gap: 11px;
+  }
+  .guide-adjust > svg {
+    margin-right: -4px;
+    width: 28px;
+  }
+  .guide-steps {
+    margin-top: 12px;
+  }
+  .guide-end {
+    padding: 9px 16px;
+    gap: 12px;
+    font-size: 11.5px;
+  }
+  .guide-end button.primary {
+    min-width: 72px;
+    height: 41px;
+  }
+  .guide-related {
+    gap: 5px;
+    margin-top: 11px;
+  }
+  .guide-related button {
+    min-height: 39px;
+  }
+}
+@media (max-width: 375px) {
+  .guide-detail {
+    padding: 12px;
+  }
+  .guide-heading > span {
+    display: none;
+  }
+  .demo-pair i {
+    width: 22px;
+    height: 22px;
+  }
+  .demo-pair .cad-miniature,
+  .demo-pair .sample-sketch {
+    height: 90px;
+  }
+  .guide-related span {
+    width: 100%;
+  }
+}
+@media (max-height: 510px) {
+  .guide-detail {
+    padding: 12px 16px;
+  }
+  .guide-end,
+  .guide-top {
+    padding-block: 5px;
+    min-height: 0;
+  }
+  .guide-picker {
+    padding-block: 5px;
+  }
+  .guide-heading > span {
+    display: none;
+  }
+}

@@ -1,0 +1,213 @@
+.course .course-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.course-tabs button {
+  gap: 6px;
+  padding: 5px;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+.workshops {
+  margin-top: 12px;
+}
+.workshops h3 {
+  margin: 18px 0 9px;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  font-weight: 655;
+}
+.workshops .demo-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.workshops .demo-choices button {
+  border: 1px solid #dce5f4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  white-space: normal;
+  min-width: 0;
+  border-radius: 12px;
+}
+.demo-choices img {
+  height: 75px;
+  width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.workshops strong {
+  font-size: 14px;
+  font-weight: 640;
+}
+.demo-choices strong {
+  flex: 1;
+  line-height: 1.2;
+  display: grid;
+  align-content: center;
+}
+.demo-choices span,
+.workshops article small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1954be;
+  font-weight: 580;
+  font-size: 12px;
+}
+.workshops article {
+  margin-bottom: 10px;
+  border: 1px solid #dce5f4;
+  border-radius: 12px;
+  padding: 14px 16px 4px;
+}
+.workshops article > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.workshops article img {
+  width: 25%;
+  max-height: 86px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #16345e1c);
+}
+.workshops article strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.022em;
+  margin-top: 2px;
+}
+.dialog.learn .workshops article p {
+  font-size: 13px;
+  margin: 5px 0 0;
+  color: #526782;
+  line-height: 1.4;
+}
+.workshops article .workshop-actions {
+  margin-top: 11px;
+  border-top: 1px solid #e4eaf6;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+}
+.workshop-actions details {
+  flex: 1;
+  min-width: 0;
+}
+.workshop-actions summary {
+  color: #1b53b9;
+  font-weight: 580;
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 37px;
+  align-content: center;
+}
+.workshops .workshop-actions button {
+  padding: 7px 12px;
+  font-size: 13px;
+  min-height: 37px;
+}
+.workshop-actions p {
+  padding-bottom: 6px;
+}
+.workshop-actions b {
+  color: #172b4e;
+  font-weight: 590;
+}
+@media (max-width: 578px) {
+  .course .course-tabs button svg {
+    display: none;
+  }
+  .course .course-tabs {
+    gap: 4px;
+  }
+  .course .course-tabs button {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 6px 2px;
+    min-height: 44px;
+  }
+  .workshops .demo-choices {
+    gap: 6px;
+  }
+  .workshops .demo-choices button {
+    padding: 7px 3px;
+  }
+  .demo-choices span svg {
+    display: none;
+  }
+  .demo-choices img {
+    height: 55px;
+  }
+  .workshops .demo-choices strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .workshops article {
+    padding: 11px 12px 3px;
+  }
+  .workshops article > div {
+    gap: 10px;
+  }
+  .workshops article strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .course .course-tabs button {
+    font-size: 12px;
+  }
+  .workshops article > div:first-child {
+    align-items: flex-start;
+  }
+  .workshops article img {
+    width: 25%;
+    margin-top: 7px;
+  }
+  .workshops article .workshop-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .workshop-actions summary {
+    min-height: 32px;
+  }
+  .demo-choices span {
+    font-size: 11px;
+  }
+}
+.workshop-tip {
+  background: #edf5ff;
+  border-radius: 9px;
+  padding: 10px 13px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #1f437c;
+}
+.example-demo.workshop-guide div {
+  align-items: center;
+}
+.example-demo.workshop-guide span {
+  line-height: 1.35;
+}
+.example-demo.workshop-guide .demo-try {
+  white-space: nowrap;
+}
+@media (max-width: 750px) {
+  .workshop-guide div strong {
+    display: none;
+  }
+  .workshop-guide .demo-try svg {
+    display: none;
+  }
+  .workshop-guide button {
+    font-size: 12px;
+  }
+  .workshop-guide .demo-try {
+    padding-inline: 9px;
+  }
+}

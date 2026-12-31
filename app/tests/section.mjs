@@ -1,0 +1,87 @@
+import { chromium } from 'playwright-core'
+import { pathToFileURL } from 'node:url'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
+const page = await browser.newPage({
+  viewport: { width: 1360, height: 880 },
+  hasTouch: true,
+  acceptDownloads: true,
+})
+const button = (name) => page.getByRole('button', { name, exact: true })
+const click = (name) => button(name).click()
+const field = (name) => page.getByLabel(name, { exact: true })
+const wait = () => page.waitForTimeout(500)
+const edit = async (name, value) => {
+  await field(name).fill(String(value))
+  await field(name).press('Enter')
+}
+const errors = []
+page.on('pageerror', (e) => errors.push(e.message))
+page.setDefaultTimeout(6000)
+const volume = async () => parseFloat(await page.locator('.section-values dd').last().innerText())
+const area = async () => parseFloat(await page.locator('.section-values dd').first().innerText())
+const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('planetopart.designs.v1'))?.[0])
+try {
+  await page.goto(pathToFileURL('standalone/index.html').href + '#editor')
+  await page.locator('.arrow').waitFor()
+  const count = await page.locator('.tree .entry').count()
+  await click('Measure')
+  const full = parseFloat(await page.locator('button.volume').innerText())
+  await click('Section')
+  await wait()
+  assert.ok((await area()) > 0)
+  assert.ok(Math.abs(2 * (await volume()) - full) < 0.02)
+  await page.screenshot({ path: '../section.png' })
+  await edit('Section position', 8)
+  await wait()
+  const prior = await volume()
+  await click('Flip side')
+  await wait()
+  assert.ok(Math.abs(prior + (await volume()) - full) < 0.02)
+  await click('XY')
+  await edit('Section position', '8 + 1')
+  await wait()
+  assert.equal(await field('Section position').inputValue(), '9')
+  const download = page.waitForEvent('download')
+  await click('DXF')
+  const dxf = readFileSync(await (await download).path(), 'utf8')
+  assert.ok(dxf.match(/LWPOLYLINE/g)?.length >= 6)
+  await click('Close section view')
+  await click('Measure')
+  await wait()
+  assert.equal(parseFloat(await page.locator('button.volume').innerText()), full)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await click('Section')
+  await wait()
+  await click('XY')
+  await edit('Section position', 9)
+  await click('Face plane')
+  await wait()
+  await page.screenshot({ path: '../section-mobile.png' })
+  await click('Trace sketches')
+  await field('Region height').waitFor()
+  await wait()
+  const traced = (await state()).features.filter((a) => a.name.startsWith('Section XY'))
+  assert.ok(traced.length >= 6)
+  assert.ok(traced.every((f) => f.z === 9 && f.h === 0))
+  await click('Cancel regions')
+  await click('Undo')
+  await wait()
+  assert.equal((await state()).features.filter((a) => a.name.startsWith('Section XY')).length, 0)
+  await page.setViewportSize({ width: 1360, height: 880 })
+  await wait()
+  assert.equal(await page.locator('.tree .entry').count(), count)
+  await page.keyboard.press('x')
+  await field('Slide section').waitFor()
+  await page.keyboard.press('Escape')
+  await button('Measure').waitFor()
+  assert.deepEqual(errors, [])
+  console.log('Section planes, volume complements, contour DXF, touch trace and undo passed')
+} catch (e) {
+  console.log(errors, (await page.locator('body').innerText()).slice(-550))
+  await page.screenshot({ path: '../section-error.png' })
+  throw e
+} finally {
+  await browser.close()
+}

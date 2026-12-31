@@ -1,0 +1,436 @@
+/* Keep guidance in the normal layout. Only the arrow floats over the work. */
+.coach:not(.folded) {
+  --guide-ink: #f7fbff;
+  --guide-blue: #173572;
+  --guide-accent: #ffd160;
+  color: var(--guide-ink);
+  background: linear-gradient(106deg, #112d66, #18469a 73%, #123478);
+  box-shadow: 0 3px 12px #11284d28;
+  border: 0;
+}
+.coach.passed:not(.folded) {
+  background: linear-gradient(105deg, #08473e, #085854 72%, #083e45);
+  --guide-accent: #7df2c1;
+}
+.coach-line .coach-mini {
+  display: none;
+}
+.coach-line .coach-step {
+  font-weight: 670;
+}
+.coach-line .coach-counter,
+.coach-line .coach-icon,
+.coach-line .coach-copy strong,
+.coach-line .coach-copy span {
+  color: var(--guide-ink);
+}
+.coach .coach-line button {
+  color: var(--guide-ink);
+  border-radius: 8px;
+}
+.coach-line .coach-counter {
+  background: #ffffff20;
+  box-shadow: 0 0 0 1px #ffffff24 inset;
+}
+.coach .coach-line button.coach-icon {
+  color: #e1ebff;
+}
+.coach .coach-line button.coach-icon[aria-expanded='true'],
+.coach .coach-line button.coach-counter[aria-expanded='true'],
+.coach .coach-line button:hover:not(:disabled) {
+  background: #ffffff25;
+  color: white;
+}
+.coach .coach-line button:focus-visible {
+  outline: 3px solid var(--guide-accent);
+  outline-offset: 2px;
+}
+.coach-line .coach-copy strong {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.23;
+  font-weight: 720;
+}
+.coach-line .coach-copy span {
+  font-size: 15px;
+  font-weight: 480;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.coach-line .coach-copy strong::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--guide-accent);
+  flex: none;
+  margin-right: 4px;
+  box-shadow: 0 0 0 3px #ffd16028;
+}
+.passed .coach-line .coach-copy strong {
+  color: #98ffcc;
+}
+.passed .coach-line .coach-copy strong::before {
+  display: none;
+}
+.coach .coach-line button.coach-go {
+  color: #0c3f34;
+  background: #a5f5cb;
+  font-weight: 745;
+  min-height: 40px;
+}
+.coach .coach-line button.coach-go:disabled {
+  background: #0d265f66;
+  color: #d4e4ff;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+  font-weight: 600;
+}
+.coach .coach-line button.coach-go:hover:not(:disabled) {
+  background: #d1ffe6;
+  color: #07362c;
+}
+.coach .coach-rail {
+  height: 3px;
+  background: #ffffff24;
+  bottom: 0;
+}
+.coach:not(.folded) .coach-rail > span {
+  background: var(--guide-accent);
+}
+.coach .coach-pop {
+  color: #183764;
+}
+.coach button.coach-expand {
+  color: #194583;
+}
+@media (min-width: 1200px) {
+  .coach .coach-line {
+    min-height: 86px;
+    padding: 11px 22px 13px;
+    gap: 19px;
+  }
+  .coach-line .coach-copy strong {
+    font-size: 17px;
+  }
+  .coach-line .coach-copy span {
+    font-size: 16px;
+  }
+  .coach .coach-line button.coach-go {
+    min-height: 41px;
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+  .coach .coach-line button.coach-icon {
+    min-width: 37px;
+  }
+}
+@media (max-width: 1030px) {
+  .coach-line .coach-step {
+    display: none;
+  }
+  .coach-line .coach-mini {
+    display: inline;
+  }
+  .coach-line .coach-copy strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 750px) {
+  .coach-line .coach-copy strong {
+    font-size: 14px;
+  }
+  .coach-line .coach-copy span {
+    font-size: 14px;
+    font-weight: 490;
+  }
+  .coach .coach-line button.coach-go {
+    min-height: 35px;
+  }
+  .coach .coach-line button.coach-counter {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 355px) {
+  .coach .coach-line button.coach-go {
+    min-width: 62px;
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .coach .coach-line button.coach-go {
+    min-height: 33px;
+  }
+}
+.lesson-pointer,
+.lesson-pointer * {
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lesson-pointer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 95;
+  contain: layout paint;
+  --gold: #ffbf26;
+  --ink: #122e5d;
+}
+.lesson-pointer [hidden],
+.lesson-pointer[hidden] {
+  display: none !important;
+}
+.lesson-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  border: 3px solid var(--gold);
+  box-shadow:
+    0 0 0 1.6px #fff,
+    0 0 0 3px #1b325980,
+    0 4px 11px #142a5730;
+}
+.lesson-anchor[data-kind='dot'] {
+  border-radius: 50%;
+}
+.lesson-anchor[data-aim='.coach-go'] {
+  border-color: #93ffd1;
+  box-shadow: 0 0 0 1px #ffffff91;
+}
+.lesson-arrow {
+  position: absolute;
+  width: 42px;
+  height: 32px;
+  color: var(--ink);
+  filter: drop-shadow(0 2px 3px #092a5250);
+}
+.lesson-arrow svg,
+.lesson-edge svg {
+  display: block;
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  overflow: visible;
+  filter: drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);
+}
+.lesson-arrow svg {
+  height: 32px;
+  width: 42px;
+}
+.lesson-anchor[data-direction='left'] .lesson-arrow {
+  right: calc(100% + 6px);
+  top: calc(50% - 16px);
+  --motion-x: -6px;
+  --motion-y: 0px;
+}
+.lesson-anchor[data-direction='right'] .lesson-arrow {
+  left: calc(100% + 6px);
+  top: calc(50% - 16px);
+  --motion-x: 6px;
+  --motion-y: 0px;
+}
+.lesson-anchor[data-field='yes'][data-direction='left'] .lesson-arrow {
+  transform-origin: right center;
+  scale: 0.66;
+  --motion-x: -4px;
+}
+.lesson-anchor[data-field='yes'][data-direction='right'] .lesson-arrow {
+  transform-origin: left center;
+  scale: 0.66;
+  --motion-x: 4px;
+}
+.lesson-anchor[data-direction='right'] svg {
+  transform: rotate(180deg);
+}
+.lesson-anchor[data-direction='top'] .lesson-arrow {
+  bottom: calc(100% + 11px);
+  left: calc(50% - 21px);
+  --motion-x: 0px;
+  --motion-y: -6px;
+}
+.lesson-anchor[data-direction='top'] svg {
+  transform: rotate(90deg);
+}
+.lesson-anchor[data-direction='bottom'] .lesson-arrow {
+  top: calc(100% + 11px);
+  left: calc(50% - 21px);
+  --motion-x: 0px;
+  --motion-y: 6px;
+}
+.lesson-anchor[data-direction='bottom'] svg {
+  transform: rotate(-90deg);
+}
+.lesson-anchor span,
+.lesson-edge span {
+  position: absolute;
+  white-space: nowrap;
+  font:
+    700 14px/1.25 'Inter Variable',
+    system-ui,
+    sans-serif;
+  color: #142b50;
+  background: #ffda77;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 0 0 2.5px #193b6760;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.lesson-anchor span {
+  top: 50%;
+  transform: translateY(-50%);
+  right: calc(100% + 2px);
+}
+.lesson-anchor[data-direction='right'] span {
+  left: calc(100% + 2px);
+  right: auto;
+}
+.lesson-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lesson-rim path {
+  stroke: var(--gold);
+  stroke-width: 3.6;
+  stroke-dasharray: 9 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #17274b);
+}
+.lesson-edge {
+  position: absolute;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px #092a5250);
+}
+.lesson-edge span {
+  left: 50%;
+  top: 26px;
+  transform: translateX(-50%);
+  font-size: 13px;
+}
+@keyframes teach-focus {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  45% {
+    opacity: 0.72;
+    transform: translate(var(--motion-x), var(--motion-y));
+  }
+}
+@keyframes teach-ring {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.27);
+  }
+}
+@keyframes teach-check {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #7bf5bc00;
+  }
+  50% {
+    box-shadow: 0 0 0 6px #7bf5bc54;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-arrow {
+    animation: teach-focus 1.18s ease-in-out 4;
+  }
+  .lesson-anchor[data-kind='dot']::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 3px solid #ffab11;
+    animation: teach-ring 1.35s ease-out 3 forwards;
+  }
+  .coach.passed .coach-go {
+    animation: teach-check 1.2s ease-in-out 3;
+  }
+  .coach-rail > span {
+    transition: width 0.35s ease;
+  }
+}
+@media (forced-colors: active) {
+  .lesson-anchor,
+  .lesson-anchor[data-aim='.coach-go'] {
+    border: 3px solid Highlight;
+  }
+  .lesson-arrow svg,
+  .lesson-edge svg {
+    fill: Highlight;
+    stroke: CanvasText;
+  }
+  .lesson-rim path {
+    stroke: Highlight;
+  }
+}
+
+/* On short phones the normal two-row options overlap the second corner.
+   Retain both toggles, the plane and profile selectors, and the close button. */
+@media (max-width: 560px) and (max-height: 710px) {
+  .coach:is([data-task='outline'], [data-task='slider'], [data-task='dial'], [data-task='lights'])
+    ~ main
+    .draw-options {
+    flex-wrap: nowrap;
+    width: min(420px, calc(100% - 8px));
+    max-width: none;
+    gap: 3px;
+    padding: 4px;
+    bottom: 4px;
+  }
+  .coach ~ main .draw-options:has(.keep) .choice {
+    flex: 1 1 88px;
+    min-width: 0;
+  }
+  .coach ~ main .draw-options:has(.keep) .choice select {
+    font-size: 12px;
+    padding-inline: 4px 12px;
+  }
+  .coach ~ main .draw-options .square {
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+  .coach ~ main .draw-options .square svg {
+    display: none;
+  }
+  .coach ~ main .draw-options .close-tool {
+    flex: 0 0 30px;
+  }
+}
+
+.lesson-anchor[data-wide='yes']:is([data-direction='bottom'], [data-direction='top']) .lesson-arrow {
+  left: calc(13% - 21px);
+}
+.dialog-lesson-note {
+  flex: none;
+  margin: 0 0 12px;
+  border-left: 3px solid var(--blue);
+  background: #edf4ff;
+  color: #173572;
+  padding: 9px 12px;
+  border-radius: 3px 8px 8px 3px;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 1.4;
+}
+.dialog.builder > .dialog-lesson-note {
+  margin: 0;
+  border-radius: 0;
+}
+@media (max-height: 520px) {
+  .dialog-lesson-note {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}

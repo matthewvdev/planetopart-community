@@ -1,0 +1,130 @@
+.dialog.outline {
+  width: min(420px, 100%);
+}
+.outline-body {
+  display: grid;
+  gap: 12px;
+}
+.outline-body p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+.outline-body .contour-caution {
+  background: #fff3dc;
+  padding: 9px;
+  border-radius: 8px;
+  color: #8c4e09;
+}
+.contour-preview {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  background: #f5f8fd;
+  border: 1px solid #dde6f5;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+}
+.contour-preview > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #52688e;
+}
+.contour-preview svg[role='img'] {
+  width: 100%;
+  height: clamp(110px, 22vh, 215px);
+  background: radial-gradient(#9fb5d858 0.8px, transparent 0.9px) 0 0 / 14px 14px;
+}
+.contour-preview strong {
+  color: #1647b2;
+  font-weight: 620;
+  justify-self: center;
+  font-size: 14px;
+}
+.contour-metrics,
+.contour-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.contour-metrics > div {
+  display: grid;
+  gap: 2px;
+  padding: 2px 4px;
+  min-width: 0;
+}
+.contour-metrics span {
+  color: #5a6e89;
+  font-size: 12px;
+}
+.contour-metrics strong {
+  font-size: 13px;
+  font-weight: 620;
+  color: #202f4c;
+  overflow-wrap: anywhere;
+}
+.contour-choice,
+.contour-origin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #455979;
+}
+.contour-choice {
+  justify-content: space-between;
+}
+.contour-choice .choice {
+  width: 65%;
+}
+.contour-origin {
+  min-height: 32px;
+}
+.outline-body button {
+  min-height: 43px;
+}
+.contour-files button {
+  min-width: 0;
+  padding: 9px;
+  font-size: 13px;
+}
+.dialog.export .trace-shortcut {
+  margin: 0 0 12px;
+  min-height: 40px;
+}
+@media (max-height: 740px), (max-width: 430px) {
+  .dialog.outline {
+    padding: 13px;
+    max-height: 94dvh;
+  }
+  .outline-body {
+    gap: 9px;
+  }
+  .dialog.outline .section-h {
+    margin-bottom: 9px;
+  }
+  .contour-preview {
+    padding: 8px;
+  }
+  .contour-preview svg[role='img'] {
+    height: clamp(88px, 17vh, 154px);
+  }
+}
+@media (max-width: 365px) {
+  .contour-files button {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .contour-choice .choice {
+    width: 70%;
+  }
+}
+@media (max-width: 1060px) {
+  .face-tools .trace-face {
+    display: none;
+  }
+}
